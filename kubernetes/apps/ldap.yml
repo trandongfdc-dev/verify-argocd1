@@ -5,7 +5,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/${your-org}/verify-gitops
+    repoURL: https://github.com/trandongfdc-dev/verify-argocd1 
     path: kubernetes/verify-deployment/ldap/overlays/dev
     targetRevision: HEAD
   destination:

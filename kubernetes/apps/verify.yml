@@ -6,7 +6,7 @@ spec:
   project: default
   revisionHistoryLimit: 2
   source:
-    repoURL: https://github.com/${your-org}/verify-gitops
+    repoURL: https://github.com/trandongfdc-dev/verify-argocd1 
     path: kubernetes/verify-deployment/verify/overlays/dev
     targetRevision: HEAD
   destination:
