@@ -70,7 +70,7 @@ Die OIDC Provider Konfiguration wird aus den Quelldateien in `iviaop/` als Kuber
 base_output_dir="kubernetes/verify-deployment/verify/base/config"
 
 kubectl create configmap op-config \
-  --from-file=./iviaop/config/*.yml \
+  $(for f in ./iviaop/config/*.yml; do printf -- '--from-file=%s ' "$f"; done) \
   --dry-run=client -o yaml > ${base_output_dir}/op-config.yaml
 
 kubectl create configmap op-mapping-rules \
