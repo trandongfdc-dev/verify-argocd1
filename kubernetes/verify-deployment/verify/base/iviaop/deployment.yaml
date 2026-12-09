@@ -44,7 +44,7 @@ spec:
             - containerPort: 8432
           volumeMounts:
             - name: iviaop-config-volume
-              mountPath: /var/iviaop/config
+              mountPath: /var/isvaop/config
           readinessProbe:
             httpGet:
               path: /healthcheck/ready
