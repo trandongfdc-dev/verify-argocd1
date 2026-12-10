@@ -43,29 +43,6 @@ spec:
 # WRP #
 #######
 --- # RP1
-apiVersion: networking.k8s.io/v1
-kind: Ingress
-metadata:
-  name: wrp01
-  annotations:
-    traefik.ingress.kubernetes.io/service.serversscheme: https
-    traefik.ingress.kubernetes.io/service.serverstransport: verify-wrp01-https@kubernetescrd
-spec:
-  tls:
-    - hosts:
-        - www.iamlab.ibm.com
-      secretName: wrp01-tls
-  rules:
-    - host: www.iamlab.ibm.com
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: wrp01
-                port:
-                  number: 9443 
 --- # API
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -137,3 +114,21 @@ spec:
   - hosts:
     - lmi.iamlab.ibm.com
     secretName: iviaconfig-tls
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: wrp01-route
+  namespace: verify
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - kind: Rule
+      match: Host(`www.iamlab.ibm.com`)
+      services:
+        - name: wrp01
+          port: 9443
+          scheme: https
+          serversTransport: wrp01-https
+  tls: {}
