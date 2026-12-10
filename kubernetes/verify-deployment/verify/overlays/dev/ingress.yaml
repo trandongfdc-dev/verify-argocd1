@@ -49,6 +49,7 @@ metadata:
   name: wrp01
   annotations:
     cert-manager.io/cluster-issuer: 'letsencrypt-prod'
+    traefik.ingress.kubernetes.io/service.serversscheme: https
 spec:
   tls:
     - hosts:
