@@ -129,6 +129,5 @@ spec:
       services:
         - name: wrp01
           port: 9443
-          scheme: https
-          serversTransport: wrp01-https
+          scheme: http
   tls: {}
