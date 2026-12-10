@@ -127,7 +127,13 @@ spec:
     - kind: Rule
       match: Host(`www.iamlab.ibm.com`)
       services:
+        # WebSEAL rp01 has http = no; only HTTPS 9443 is served (self-signed cert)
         - name: wrp01
-          port: 9080
-          scheme: http
+          port: 9443
+          scheme: https
+          serversTransport: insecure-skip-verify
+          sticky:
+            cookie:
+              name: wrp01_affinity
+              secure: true
   tls: {}
