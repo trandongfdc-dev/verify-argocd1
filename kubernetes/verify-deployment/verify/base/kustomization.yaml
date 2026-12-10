@@ -19,9 +19,9 @@ resources:
   - dsc/deployment.yaml
 
   # IVIAOP
-  - iviaop/services.yaml
-  - iviaop/deployment.yaml
-  - iviaop/config/op-config.yaml
-  - iviaop/config/op-templates.yaml
-  - iviaop/config/op-mr.yaml
-  - iviaop/config/op-ap.yaml
+  #- iviaop/services.yaml
+  #- iviaop/deployment.yaml
+  #- iviaop/config/op-config.yaml
+  #- iviaop/config/op-templates.yaml
+  #- iviaop/config/op-mr.yaml
+  #- iviaop/config/op-ap.yaml
