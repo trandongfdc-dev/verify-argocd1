@@ -52,10 +52,10 @@ metadata:
 spec:
   tls:
     - hosts:
-        - www.yourdomain.com
+        - www.iamlab.ibm.com
       secretName: wrp01-tls
   rules:
-    - host: www.yourdomain.com
+    - host: www.iamlab.ibm.com
       http:
         paths:
           - path: /
@@ -75,10 +75,10 @@ metadata:
 spec:
   tls:
     - hosts:
-        - api.yourdomain.com
+        - api.iamlab.ibm.com
       secretName: wrp02-tls
   rules:
-    - host: api.yourdomain.com
+    - host: api.iamlab.ibm.com
       http:
         paths:
           - path: /
@@ -98,10 +98,10 @@ metadata:
 spec:
   tls:
     - hosts:
-        - rp.yourdomain.com
+        - rp.iamlab.ibm.com
       secretName: wrp03-tls
   rules:
-    - host: rp.yourdomain.com
+    - host: rp.iamlab.ibm.com
       http:
         paths:
           - path: /
@@ -111,3 +111,28 @@ spec:
                 name: wrp03
                 port:
                   number: 9080
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: iviaconfig
+  namespace: verify
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: lmi.iamlab.ibm.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: iviaconfig
+            port:
+              number: 443
+  tls:
+  - hosts:
+    - lmi.iamlab.ibm.com
+    secretName: iviaconfig-tls
